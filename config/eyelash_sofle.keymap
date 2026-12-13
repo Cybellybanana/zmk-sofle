@@ -33,9 +33,9 @@
 
 / {
     scroll_encoder: scroll_encoder {
-        compatible = zmk,behavior-sensor-rotate;
+        compatible = "zmk,behavior-sensor-rotate";
         #sensor-binding-cells = <0>;
-        /* 椤烘椂閽?= 鍚戝彸婊氾紝閫嗘椂閽?= 鍚戝乏婊氾紙榧犳爣妯悜婊氳疆 / AC Pan锛?*/
+        /* 顺时针 = 向右滚，逆时针 = 向左滚（鼠标横向滚轮 / AC Pan） */
         bindings = <&msc SCRL_RIGHT>, <&msc SCRL_LEFT>;
 
         tap-ms = <100>;
@@ -43,7 +43,7 @@
 
     behaviors {
         rsr_vol: rsr_vol {
-            compatible = zmk,behavior-runtime-sensor-rotate;
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
             tap-ms = <5>;
             cw-binding = <&kp C_VOL_UP>;
@@ -51,14 +51,14 @@
         };
 
         rsr_trans: rsr_trans {
-            compatible = zmk,behavior-runtime-sensor-rotate;
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
             tap-ms = <0>;
         };
     };
 
     combos {
-        compatible = zmk,combos;
+        compatible = "zmk,combos";
 
         softoff {
             bindings = <&soft_off>;
@@ -68,7 +68,7 @@
 
     macros {
         SHIFT_MCLK: SHIFT_MCLK {
-            compatible = zmk,behavior-macro;
+            compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings =
                 <&macro_press>,
@@ -79,12 +79,12 @@
                 <&macro_release>,
                 <&kp LEFT_SHIFT &mkp MB3>;
 
-            label = SHIFT_MCLK;
+            label = "SHIFT_MCLK";
         };
     };
 
     keymap {
-        compatible = zmk,keymap;
+        compatible = "zmk,keymap";
 
         layer0 {
             bindings = <
@@ -96,7 +96,7 @@
             >;
 
             sensor-bindings = <&scroll_encoder &rsr_trans>;
-            display-name = LAYER0;
+            display-name = "LAYER0";
         };
 
         layer_1 {
@@ -109,7 +109,7 @@
             >;
 
             sensor-bindings = <&scroll_encoder &rsr_trans>;
-            display-name = LAYER1;
+            display-name = "LAYER1";
         };
 
         layer_2 {
@@ -121,7 +121,7 @@
 &trans     &trans        &trans          &trans        &trans        &trans          &mkp LCLK        &trans  &trans  &trans      &trans     &trans
             >;
 
-            display-name = LAYER2;
+            display-name = "LAYER2";
             sensor-bindings = <&scroll_encoder &rsr_trans>;
         };
 
@@ -134,7 +134,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = LAYER3;
+            display-name = "LAYER3";
             sensor-bindings = <&scroll_encoder &rsr_trans>;
         };
 
@@ -147,7 +147,7 @@
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = LAYER4;
+            display-name = "LAYER4";
             sensor-bindings = <&scroll_encoder &rsr_trans>;
         };
     };
